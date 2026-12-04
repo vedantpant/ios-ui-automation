@@ -1,77 +1,50 @@
-iOS UI Automation Framework
+Multi-Device and Multi-App-Version Testing
 
-A small end-to-end iOS UI automation framework built with Python, pytest, Appium, XCUITest, and SwiftUI.
+The framework supports selecting iOS simulators and application builds using pytest command-line options.
 
-The repository includes a custom SwiftUI application called AutomationPlayground that provides deterministic UI controls for learning and validating iOS automation techniques.
+Supported Devices
 
-Tech Stack
+iPhone 17 Pro (iOS 26.0)
+iPhone 17 (iOS 26.0)
+Device configurations are stored in config/devices.json.
 
-Python
-pytest
-Appium Python Client
-Appium Server
-XCUITest Driver
-Selenium
-Pillow
-Swift
-SwiftUI
-Xcode
-iOS Simulator
-Tested Environment
+Supported Application Versions
 
-Python 3.12.5
-pytest 9.2.0
-Appium Server 4.0.1
-XCUITest Driver 13.8.0
-Node.js 26.13.0
-npm 11.20.0
-Xcode 26.0.1
-iPhone 17 Pro Simulator
-iOS 26.0
-Test Coverage
+AutomationPlayground 1.0 (Build 1)
+AutomationPlayground 1.1 (Build 2)
+Application configurations are stored in config/apps.json.
 
-The framework demonstrates:
+Compiled simulator applications are stored locally under apps/ and excluded from Git.
 
-Tap
-Double tap
-Long press
-Text input
-Numeric input
-Clear/delete text
-Keyboard actions
-Picker wheel
-Toggle ON/OFF
-Slider interaction
-Swipe
-Scroll-to-element
-Drag gestures
-Add/delete items
-Options dialogs
-Navigation
-Page Object Model
-pytest fixtures
-Parameterized boundary tests
-Screenshots on failure
-Visual color validation
-Sequential end-to-end workflows
-Pod Simulator Scenarios
+Run Tests on a Specific Device
 
-The playground includes simulated Pod states for requirement-style testing.
+pytest tests --device iphone_17_pro -s -v
+pytest tests --device iphone_17 -s -v
+Run Tests Against a Specific App Version
 
-Insulin
+pytest tests --device iphone_17 --app-version 1.0 -s -v
+pytest tests --device iphone_17 --app-version 1.1 -s -v
+Verify Installed App Version
 
-6 U -> NORMAL
-5 U -> NORMAL
-4 U -> LOW POD INSULIN / critical
-Expiration
+pytest tests/test_app_version.py --device iphone_17 --app-version 1.1 -s -v
+The test verifies that the installed application's version matches the requested version.
 
-13 h -> NORMAL
-12 h -> CHANGE POD SOON / warning
-6 h -> CHANGE POD / critical
-The suite also validates warning priority, CHANGE POD reset behavior, and banner colors.
+Sequential Device and Version Matrix
 
-Test Result
+for device in iphone_17_pro iphone_17; do
+    for version in 1.0 1.1; do
+        pytest tests/test_app_version.py tests/test_tap.py \
+            --device "$device" \
+            --app-version "$version" \
+            -s -v || exit 1
+    done
+done
+Configuration Files
 
-Current full regression result:
+config/devices.json: simulator name, iOS version, and UDID.
+config/apps.json: application version, bundle ID, and local .app path.
+Important
 
-28 passed
+The saved .app builds must exist locally before running version-specific tests.
+
+The framework currently executes device/version combinations sequentially.

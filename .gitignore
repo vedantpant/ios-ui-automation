@@ -38,3 +38,6 @@ image-1.png
 # Local screenshots/images
 image.png
 image-1.png
+
+# Local versioned simulator builds
+apps/

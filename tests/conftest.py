@@ -3,9 +3,32 @@ import os
 
 from utils.driver_factory import create_ios_driver
 
+
+def pytest_addoption(parser):
+    parser.addoption(
+        "--device",
+        action="store",
+        default=None,
+        help="Device key from config/devices.json"
+    )
+
+    parser.addoption(
+        "--app-version",
+        action="store",
+        default=None,
+        help="App version from config/apps.json"
+    )
+
 @pytest.fixture
-def driver():
-    driver = create_ios_driver()
+def driver(request):
+    
+    device_name = request.config.getoption("--device")
+    app_version = request.config.getoption("--app-version")
+
+    driver = create_ios_driver(
+        device_name=device_name,
+        app_version=app_version
+    )
 
     yield driver
 

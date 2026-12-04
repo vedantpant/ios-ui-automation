@@ -1,0 +1,13 @@
+{
+  "apps": {
+    "1.0": {
+      "bundle_id": "com.vedant.AutomationPlayground",
+      "app_path": "apps/1.0/AutomationPlayground.app"
+    },
+    "1.1": {
+      "bundle_id": "com.vedant.AutomationPlayground",
+      "app_path": "apps/1.1/AutomationPlayground.app"
+    }
+  },
+  "default_version": "1.0"
+}
